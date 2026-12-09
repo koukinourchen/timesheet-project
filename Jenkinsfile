@@ -45,11 +45,19 @@ pipeline {
                 }
             }
         }
+
+        stage('QUALITY GATE') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'BUILD, TESTS AND SONARQUBE ANALYSIS SUCCESSFUL!'
+            echo 'BUILD, TESTS, SONARQUBE AND QUALITY GATE SUCCESSFUL!'
         }
 
         failure {
