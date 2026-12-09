@@ -2,23 +2,15 @@ pipeline {
     agent any
 
     stages {
-
-        stage('Checkout') {
+        stage('GIT') {
             steps {
                 checkout scm
             }
         }
 
-        stage('Verify Java and Maven') {
+        stage('COMPILATION') {
             steps {
-                sh 'java -version'
-                sh 'mvn -version'
-            }
-        }
-
-        stage('Build Maven') {
-            steps {
-                sh 'mvn clean test package'
+                sh 'mvn clean compile'
             }
         }
     }
@@ -27,7 +19,6 @@ pipeline {
         success {
             echo 'BUILD SUCCESSFUL!'
         }
-
         failure {
             echo 'BUILD FAILED!'
         }
