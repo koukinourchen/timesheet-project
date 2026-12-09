@@ -13,14 +13,20 @@ pipeline {
                 sh 'mvn clean compile'
             }
         }
+
+        stage('TEST') {
+            steps {
+                sh 'mvn test'
+            }
+        }
     }
 
     post {
         success {
-            echo 'BUILD SUCCESSFUL!'
+            echo 'BUILD AND TESTS SUCCESSFUL!'
         }
         failure {
-            echo 'BUILD FAILED!'
+            echo 'BUILD OR TESTS FAILED!'
         }
     }
 }
