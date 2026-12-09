@@ -9,9 +9,15 @@ pipeline {
             }
         }
 
+        stage('MAVEN CLEAN') {
+            steps {
+                sh './mvnw clean'
+            }
+        }
+
         stage('COMPILATION') {
             steps {
-                sh './mvnw clean compile'
+                sh './mvnw compile'
             }
         }
 
@@ -31,10 +37,10 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     sh '''
-                        ./mvnw sonar:sonar \
+                        ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:3.11.0.3922:sonar \
                         -Dsonar.projectKey=timesheet-project \
                         -Dsonar.projectName=Timesheet-Project \
-                        -Dsonar.token=$SONAR_AUTH_TOKEN
+                        -Dsonar.login=$SONAR_AUTH_TOKEN
                     '''
                 }
             }
