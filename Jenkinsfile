@@ -43,6 +43,13 @@ pipeline {
                         -Dsonar.login=$SONAR_AUTH_TOKEN
                     '''
                 }
+
+                echo 'SONARQUBE DASHBOARD: http://localhost:9000/dashboard?id=timesheet-project'
+
+                script {
+                    currentBuild.description =
+                        'SonarQube: http://localhost:9000/dashboard?id=timesheet-project'
+                }
             }
         }
 
@@ -58,6 +65,7 @@ pipeline {
     post {
         success {
             echo 'BUILD, TESTS, SONARQUBE AND QUALITY GATE SUCCESSFUL!'
+            echo 'SONARQUBE: http://localhost:9000/dashboard?id=timesheet-project'
         }
 
         failure {
